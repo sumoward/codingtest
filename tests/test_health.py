@@ -1,6 +1,5 @@
 """tests for the app/"""
-
-from flask import app
+from coding_test.app import app
 
 
 def test_health():
@@ -8,4 +7,4 @@ def test_health():
     response = app.test_client().get("/health")
 
     assert response.status_code == 200
-    assert response.data.decode("utf-8") == "Testing, Flask!"
+    assert response.data.decode("utf-8") == "it lives....!"

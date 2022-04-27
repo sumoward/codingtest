@@ -10,6 +10,8 @@ attrs==21.4.0
     # via pytest
 black==22.3.0
     # via -r requirements.in
+build==0.7.0
+    # via -r requirements.in
 certifi==2021.10.8
     # via requests
 cfgv==3.3.1
@@ -23,6 +25,7 @@ click==8.1.2
     #   pip-tools
 colorama==0.4.4
     # via
+    #   build
     #   click
     #   pytest
 distlib==0.3.4
@@ -59,12 +62,15 @@ nodeenv==1.6.0
     # via pre-commit
 packaging==21.3
     # via
+    #   build
     #   pytest
     #   pytest-sugar
 pathspec==0.9.0
     # via black
 pep517==0.12.0
-    # via pip-tools
+    # via
+    #   build
+    #   pip-tools
 pip-tools==6.6.0
     # via -r requirements.in
 platformdirs==2.5.2
@@ -118,6 +124,7 @@ toml==0.10.2
 tomli==2.0.1
     # via
     #   black
+    #   build
     #   mypy
     #   pep517
     #   pytest

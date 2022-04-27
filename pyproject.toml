@@ -1,0 +1,20 @@
+[tool.isort]
+profile = "black"
+atomic = true
+line_length = 88
+known_first_party = ["codingtest",]
+force_single_line = true
+case_sensitive = false
+honor_noqa = true
+use_parentheses = true
+multi_line_output = 3
+sources = [
+    "codingtest",
+    "tests"]
+
+# during local development this may block the pycharm debugger
+#[tool.pytest.ini_options]
+#addopts = """
+#   --cov=codingtest
+#   --cov-fail-under=78"""
+#

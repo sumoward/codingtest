@@ -32,6 +32,11 @@ it's usually a good idea to run the hooks against all of the files when adding n
 
 `$ pre-commit run --all-files`
 
+
+###Build
+
+`python -m build`
+
 ###Notes
 
 - I have used type annotations to ensure the input is an int.

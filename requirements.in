@@ -1,4 +1,5 @@
 black
+build
 pip-tools
 Flask
 mypy

@@ -10,7 +10,7 @@ def health():
     return "it lives....!"
 
 
-@app.route("/health")
+@app.route("/")
 def base():
     """Root."""
     return "base"
