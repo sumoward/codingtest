@@ -41,10 +41,15 @@ def health() -> Response:
     return response
 
 
-def handle_http_error(error: HTTPException) -> tuple[Response, int]:
+def handle_http_error(error: HTTPException) -> Response:
     """Return HTTP errors as JSON instead of Flask's HTML pages."""
     status = error.code or 500
-    return jsonify(error=error.name, message=error.description, status=status), status
+    response = jsonify(error=error.name, message=error.description, status=status)
+    response.status_code = status
+    for header, value in error.get_headers():
+        if header.lower() != "content-type":
+            response.headers[header] = value
+    return response
 
 
 def add_security_headers(response: Response) -> Response:

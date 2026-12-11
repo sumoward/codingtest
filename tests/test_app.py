@@ -42,6 +42,7 @@ def test_wrong_method_returns_json_405(client: FlaskClient) -> None:
 
     assert response.status_code == 405
     assert response.get_json()["error"] == "Method Not Allowed"
+    assert set(response.headers["Allow"].split(", ")) == {"GET", "HEAD", "OPTIONS"}
 
 
 @pytest.mark.parametrize("path", ["/", "/health", "/missing"])
