@@ -1,62 +1,37 @@
+# Run `pre-commit autoupdate` to move these to the latest releases.
 repos:
-  # these are documented here https://github.com/pre-commit/pre-commit-hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.2.0
+    rev: v6.0.0
     hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
-      - id: check-yaml
-      - id: check-json
       - id: check-added-large-files
-      - id: check-merge-conflict
-      - id: debug-statements
-      - id: name-tests-test
-        #        this changes the check to test_*.py
-        args: [ '--django' ]
       - id: check-ast
-      - id: check-docstring-first
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: name-tests-test
+        args: [--pytest-test-first]
+        exclude: ^tests/(conftest|__init__)\.py$
+      - id: trailing-whitespace
 
-  - repo: https://github.com/myint/docformatter
-    rev: v1.4
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
     hooks:
-      - id: docformatter
-        name: docformatter
-        description: 'Formats docstrings to follow PEP 257.'
-        entry: docformatter
-        args: [ --in-place, --wrap-summaries, "88", --wrap-description, "88" ]
-        language: python
-        types: [ python ]
-
-  - repo: https://github.com/pycqa/pydocstyle
-    rev: 6.1.1
-    hooks:
-      - id: pydocstyle
-        name: pydocstyle
-        description: pydocstyle is a static analysis tool for checking compliance with Python docstring conventions.
-        entry: pydocstyle
-        language: python
-        types: [ python ]
-
-
-  - repo: https://github.com/ambv/black
-    rev: 22.3.0
-    hooks:
-      - id: black
-
-  - repo: https://github.com/PyCQA/isort
-    rev: 5.10.1
-    hooks:
-      - id: isort
-        args: [ "--profile", "black" ]
-        description: isort is a tool for ordering imports
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v0.942'  # Use the sha / tag you want to point at
+    rev: v2.4.1
     hooks:
       - id: mypy
-        args: [ --no-strict-optional, --ignore-missing-imports ]
-
-  - repo: https://github.com/gvanderest/pylama-pre-commit
-    rev: 0.1.2
-    hooks:
-       - id: pylama
+        args: []
+        pass_filenames: false
+        additional_dependencies:
+          - flask>=3.1.3
+          - pytest>=9.2
+          - pytest-localserver>=0.10
+          - requests>=2.34.2
+          - types-requests
