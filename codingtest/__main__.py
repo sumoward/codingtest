@@ -34,7 +34,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     Use a WSGI server such as gunicorn in production; see the README.
     """
     args = parse_args(argv)
-    create_app().run(host=args.host, port=args.port, debug=args.debug)
+    create_app().run(host=args.host, port=args.port, debug=args.debug or None)
 
 
 if __name__ == "__main__":
