@@ -121,3 +121,11 @@ tests/
 ## License
 
 [MIT](LICENSE)
+
+## Documentation
+
+- [Wiki](https://github.com/sumoward/codingtest/wiki) — project notes and AI lessons learned. In-repo seed pages are under [`wiki/`](wiki/Home.md) until published to the GitHub wiki.
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- Licence: MIT — see [`LICENSE`](LICENSE).
